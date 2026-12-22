@@ -1,9 +1,12 @@
 /data/processed/*
 !/data/processed/master_dong_v4.csv
-/data/raw/
+/data/raw/*
+!/data/raw/README.md
+!/data/raw/bnd_dong_00_2025_2Q.*
 /v6_output/
 **/.ipynb_checkpoints/
 **/__pycache__/
 .env
 .venv/
 *.zip
+/preprocess_output/

@@ -71,7 +71,7 @@
 
 Python 3.13 환경에서 `python -m pip install -r requirements.txt`를 실행한 뒤 저장소 루트에서 `jupyter lab`을 엽니다.
 
-저장소에 포함된 `data/processed/master_dong_v4.csv`를 입력으로 사용합니다. `notebooks/청년안심주택_입지평가_v6.ipynb`를 위에서부터 실행합니다. 지도용 경계는 선택 입력입니다. 같은 폴더에 경계 구성 파일 다섯 개를 두면 지도도 생성됩니다. 결과는 `v6_output/`에 저장됩니다. 입력 데이터의 출처와 지도 경계 배치 방법은 [데이터 안내](data/README.md)에 있습니다.
+저장소에 포함된 `data/processed/master_dong_v4.csv`를 입력으로 사용합니다. `notebooks/청년안심주택_입지평가_v6.ipynb`를 위에서부터 실행합니다. 지도 출력에는 저장소의 `data/raw/`에 포함된 서울 행정동 경계를 사용합니다. 결과는 `v6_output/`에 저장됩니다. 입력 데이터의 출처와 지도 경계 배치 방법은 [데이터 안내](data/README.md)에 있습니다.
 
 ![입지 적합도 상위 20개 동](figures/fig2_상위20.png)
 
@@ -82,3 +82,9 @@ Python 3.13 환경에서 `python -m pip install -r requirements.txt`를 실행�
 데이터 구축, 평가모형 개발, 검증, 보고서와 발표는 팀 프로젝트 성과입니다. 개인 담당 범위는 데이터 수집, 분석, 연구보고서 작성입니다.
 
 이 점수는 행정동 수준의 1차 선별 지수입니다. 실제 사업 검토에는 개별 필지의 용도지역, 개발 가능성과 역세권 요건이 필요합니다. 112개 동은 월세 지표 대표성 기준으로 순위가 없고, 20~39세 인구 집계는 19세를 포함하는 입주 자격과 차이가 있습니다. 행정동의 면적과 형태, 공시지가의 토지비용 대리 지표 사용, 가중치와 지표 방향에 관한 정책적 가정도 결과에 영향을 줄 수 있습니다. 전문가 설문, 실제 입주율 등 성과 자료, 타 지역 검증으로 보완할 수 있습니다.
+
+## 참고문헌
+
+- 이정민·양희진(2023). 공공기여를 통한 공공매입임대주택 공급의 입지요인 분석. [논문 서지](https://doi.org/10.5659/JAIK.2023.39.7.181)
+- 신형섭·김용순(2023). AHP를 활용한 통합공공임대주택 수요추정 평가항목 중요도 분석.
+- Diakoulaki, D., Mavrotas, G., & Papayannakis, L. (1995). Determining objective weights in multiple criteria problems: The CRITIC method. [논문 서지](https://doi.org/10.1016/0305-0548(94)00059-H)
