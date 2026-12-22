@@ -10,3 +10,5 @@
 .venv/
 *.zip
 /preprocess_output/
+/supplement_output/
+/validation_output/

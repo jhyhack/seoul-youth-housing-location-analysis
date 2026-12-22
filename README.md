@@ -89,3 +89,15 @@ Python 3.13 환경에서 `python -m pip install -r requirements.txt`를 실행�
 - 신형섭·김용순(2023). AHP를 활용한 통합공공임대주택 수요추정 평가항목 중요도 분석. [논문 서지](https://doi.org/10.30902/jrea.2023.9.1.101)
 - Diakoulaki, D., Mavrotas, G., & Papayannakis, L. (1995). Determining objective weights in multiple criteria problems: The CRITIC method. [논문 서지](https://doi.org/10.1016/0305-0548(94)00059-H)
 
+
+## 보고서 보충 분석
+
+동결 CSV로 최종 v6 점수·순위와 지도를 재현할 수 있습니다. 원천에서 56개 변수를 모두 다시 만들려면 [원천데이터 목록](data/raw/README.md)에 있는 팀 가공 실거래 자료와 공공임대 추출 파일 등 별도 입력이 필요합니다. 공개 저장소만 내려받으면 전체 전처리 노트북은 완료되지 않습니다.
+
+1. v6 노트북을 실행해 `v6_output/`에 GeoJSON을 생성합니다.
+2. 저장소 루트에서 `python scripts/reproduce_report.py`를 실행하면 `supplement_output/`에 표 13·17, 종사자 밀도 비교표, 그림 8 재현 그림이 생성됩니다. 그림의 배치는 보고서 원본과 다를 수 있습니다.
+3. 독립 지표 재구축에서 저장한 [비교 결과와 실행 안내](validation/README.md), 원본 엑셀에서 추출한 [변수 설명 56개](docs/변수설명.csv), [v6 결과 워크북](results/입지평가_v6_결과.xlsx)을 참고하세요.
+
+![행정동별 입지 적합도 지도](figures/fig5_지도_입지적합도.png)
+
+보완 보고서와 발표 자료의 쪽 참조, 월세 하한 표기, 보고서 삽입 그림의 출처는 [재현 범위와 정정](docs/재현범위와_정정.md)을 참고하세요.
