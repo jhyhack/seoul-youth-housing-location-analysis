@@ -5,7 +5,7 @@
     python build_indicators.py <원천데이터 폴더> <master_dong_v4.csv> <출력 폴더>
 
 원천데이터 폴더에 필요한 파일 (팀원 데이터 명세서와 동일):
-    3. 2025년 2분기 기준 행정동 경계/bnd_dong_00_2025_2Q.shp
+    bnd_dong_00_2025_2Q.shp (또는 3. 2025년 2분기 기준 행정동 경계/ 하위)
     서울시_등록인구_2019-2026_통합.xlsx
     사업체+및+종사자+밀도(동별)_20261121144635.csv
     청년안심주택_공급현황.xlsx
@@ -13,7 +13,8 @@
     교육부_대학교 주소기반 좌표정보_20251126.xlsx
     아파트_오피스텔_전월세_실거래가_좌표및역거리완료.csv
     공시지가_2025년.csv
-    연속지적도_서울_20251204.zip (압축 해제된 AL_D002_11_20251204.shp 도 가능)
+    연속지적도_서울_20251204.zip 또는 AL_D002_11_20251204.zip
+    (압축을 푼 AL_D002_11_20251204.shp도 가능)
 
 출력:
     rebuilt_indicators.csv : 426개 행정동 재구축 값
@@ -25,10 +26,23 @@ import numpy as np, pandas as pd, geopandas as gpd
 SRC, MASTER, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(OUT, exist_ok=True)
 P = lambda f: os.path.join(SRC, f)
+
+
+def find_input(*names):
+    for name in names:
+        path = P(name)
+        if os.path.isfile(path):
+            return path
+    raise FileNotFoundError(f"원천데이터 폴더 {SRC!r}에 다음 파일이 없습니다: {', '.join(names)}")
+
+
 m = pd.read_csv(MASTER)
 
 # 0. 행정동 경계 (서울 426개 동, EPSG:5179)
-b = gpd.read_file(P('3. 2025년 2분기 기준 행정동 경계/bnd_dong_00_2025_2Q.shp'))
+b = gpd.read_file(find_input(
+    '3. 2025년 2분기 기준 행정동 경계/bnd_dong_00_2025_2Q.shp',
+    'bnd_dong_00_2025_2Q.shp',
+))
 b = b[b.ADM_CD.astype(str).str.startswith('11')].to_crs(5179)
 b['ADM_CD'] = b.ADM_CD.astype(int)
 B = b[['ADM_CD', 'geometry']]
@@ -106,8 +120,10 @@ out['거래_최대집중도_pct'] = g.site.agg(lambda x: x.value_counts(normaliz
 # X7 대지 공시지가 중앙값 (연속지적도 지목 '대' 필지, 대표점으로 동 배정)
 shp = P('AL_D002_11_20251204.shp')
 if not os.path.exists(shp):
+    archive = find_input('연속지적도_서울_20251204.zip', 'AL_D002_11_20251204.zip')
     tmp = tempfile.mkdtemp()
-    zipfile.ZipFile(P('연속지적도_서울_20251204.zip')).extractall(tmp)
+    with zipfile.ZipFile(archive) as cadastral_zip:
+        cadastral_zip.extractall(tmp)
     shp = os.path.join(tmp, 'AL_D002_11_20251204.shp')
 c = gpd.read_file(shp, engine='pyogrio')
 c['jimok'] = c.A5.astype(str).str[-1]
