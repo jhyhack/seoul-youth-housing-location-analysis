@@ -86,5 +86,6 @@ Python 3.13 환경에서 `python -m pip install -r requirements.txt`를 실행�
 ## 참고문헌
 
 - 이정민·양희진(2023). 공공기여를 통한 공공매입임대주택 공급의 입지요인 분석. [논문 서지](https://doi.org/10.5659/JAIK.2023.39.7.181)
-- 신형섭·김용순(2023). AHP를 활용한 통합공공임대주택 수요추정 평가항목 중요도 분석.
+- 신형섭·김용순(2023). AHP를 활용한 통합공공임대주택 수요추정 평가항목 중요도 분석. [논문 서지](https://doi.org/10.30902/jrea.2023.9.1.101)
 - Diakoulaki, D., Mavrotas, G., & Papayannakis, L. (1995). Determining objective weights in multiple criteria problems: The CRITIC method. [논문 서지](https://doi.org/10.1016/0305-0548(94)00059-H)
+
