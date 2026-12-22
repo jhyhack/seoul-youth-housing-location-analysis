@@ -71,7 +71,7 @@
 
 Python 3.13 환경에서 `python -m pip install -r requirements.txt`를 실행한 뒤 저장소 루트에서 `jupyter lab`을 엽니다.
 
-팀이 보관하는 동결 입력 `master_dong_v4.csv`를 `data/processed/`에 두고 `notebooks/청년안심주택_입지평가_v6.ipynb`를 위에서부터 실행합니다. 지도용 경계는 선택 입력입니다. 같은 폴더에 경계 구성 파일 다섯 개를 두면 지도도 생성됩니다. 결과는 `v6_output/`에 저장됩니다. 통합 입력 CSV와 원천 자료의 배치 방법은 [데이터 안내](data/README.md)에 있습니다. 동결 입력에 접근할 수 없는 경우 요약 순위와 아래 그림으로 저장 결과를 확인할 수 있습니다.
+저장소에 포함된 `data/processed/master_dong_v4.csv`를 입력으로 사용합니다. `notebooks/청년안심주택_입지평가_v6.ipynb`를 위에서부터 실행합니다. 지도용 경계는 선택 입력입니다. 같은 폴더에 경계 구성 파일 다섯 개를 두면 지도도 생성됩니다. 결과는 `v6_output/`에 저장됩니다. 입력 데이터의 출처와 지도 경계 배치 방법은 [데이터 안내](data/README.md)에 있습니다.
 
 ![입지 적합도 상위 20개 동](figures/fig2_상위20.png)
 
