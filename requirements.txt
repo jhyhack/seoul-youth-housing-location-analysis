@@ -1,0 +1,12 @@
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+scipy==1.18.1
+scikit-learn==1.8.0
+geopandas==1.2.1
+shapely==2.2.0
+pyogrio==0.13.0
+openpyxl==3.1.5
+xlsxwriter==3.3.7
+jupyterlab
+pyarrow
